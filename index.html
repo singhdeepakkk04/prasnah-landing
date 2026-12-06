@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Praśnaḥ | Clarity by Design | The Small Data Store</title>
+    <meta
+      name="description"
+      content="Praśnaḥ by The Small Data Store transforms fragmented market noise into clear Small Data decisions across research, pricing, retail, and analytics."
+    />
+    <link rel="icon" type="image/png" href="/images/tsds-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/main.css" />
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="glass-nav">
+      <div class="container nav-inner">
+        <div class="brand-group">
+          <a class="brand-link" href="#top" aria-label="Praśnaḥ home">
+            <img
+              class="brand-wordmark"
+              src="/images/prasnah-wordmark.png"
+              alt="Praśnaḥ"
+              width="983"
+              height="254"
+            />
+          </a>
+          <div class="edition-switch" role="navigation" aria-label="Theme editions">
+            <a class="edition-link" href="/" aria-current="page">Brand</a>
+            <a class="edition-link" href="/v2.html">Cobalt</a>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-menu">
+            <li><a class="nav-item-link" href="#story">Process</a></li>
+            <li><a class="nav-item-link" href="#rhythm">Scopes</a></li>
+            <li><a class="nav-item-link" href="#platform">Kośa</a></li>
+            <li><a class="nav-item-link" href="#capabilities">Practice</a></li>
+            <li><a class="nav-item-link" href="#lens">Lens</a></li>
+            <li><a class="nav-signin" href="https://prasnah-kosa-production.up.railway.app/login" target="_blank" rel="noopener">Sign in</a></li>
+            <li><a class="pill pill-nav" href="#brief">Share your brief</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-stack">
+          <div class="hero-copy">
+          <h1 id="hero-heading">Clarity begins with one sharp question.</h1>
+          <p class="hero-sub">
+            Praśnaḥ turns fragmented market noise into Small Data conviction.
+          </p>
+          <div class="hero-cta-row">
+            <a class="pill pill-primary" href="#brief">Share your brief</a>
+            <a class="pill pill-ghost" href="#story">See how it works</a>
+          </div>
+          <form class="ks-signin" action="https://prasnah-kosa-production.up.railway.app/login" method="get" target="_blank">
+            <label class="sr-only" for="ks-email">Work email</label>
+            <input id="ks-email" name="email" type="email" autocomplete="email" placeholder="Already a client? Work email" />
+            <button class="pill pill-nav" type="submit">Sign in</button>
+            <a class="ks-req" href="#brief">New here? Request access</a>
+          </form>
+          </div>
+          <div class="hero-stage kosa-showcase" id="kosa-showcase">
+            <div class="ks-window" role="group" aria-label="Preview of the Praśnaḥ Kośa live results dashboard with response trend, device split, fieldwork funnel and live click feed, shown with sample data">
+              <div class="ks-bar"><i></i><i></i><i></i><span class="ks-url">Praśnaḥ Kośa · Results dashboard</span><span class="ks-live-pill"><u></u>Live</span></div>
+              <div class="ks-app">
+                <div class="ks-head">
+                  <div><small>Surveys &rsaquo; Sample client</small><h3>Urban Mobility Concept Test</h3></div>
+                  <div class="ks-seg" role="group" aria-label="Date range"><button type="button" data-range="today">Today</button><button type="button" data-range="week" class="on">7 days</button><button type="button" data-range="all">All</button></div>
+                </div>
+                <div class="ks-kpis">
+                  <div class="ks-k"><small>Link clicks</small><b data-k="clicks" data-to="1284">0</b><em class="up" data-d="clicks">▲ 12%</em></div>
+                  <div class="ks-k"><small>Started</small><b data-k="started" data-to="931">0</b><em class="up" data-d="started">▲ 9%</em></div>
+                  <div class="ks-k"><small>Completes</small><b data-k="done" data-to="668">0</b><em class="up" data-d="done">▲ 14%</em></div>
+                  <div class="ks-k"><small>Completion rate</small><b data-k="rate" data-to="72" data-suffix="%">0%</b><em class="up" data-d="rate">▲ 3 pts</em></div>
+                </div>
+                <div class="ks-grid">
+                  <div class="ks-card ks-trend">
+                    <div class="ks-ct"><b id="ks-trend-title">Responses &amp; clicks</b><span><u class="a"></u>Clicks <u class="b"></u>Completes</span></div>
+                    <svg viewBox="0 0 300 104" preserveAspectRatio="none" aria-hidden="true">
+                      <defs><linearGradient id="ksg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--color-accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--color-accent)" stop-opacity="0"/></linearGradient></defs>
+                      <g class="ks-gridl"><line x1="0" x2="300" y1="8" y2="8"/><line x1="0" x2="300" y1="34" y2="34"/><line x1="0" x2="300" y1="60" y2="60"/><line x1="0" x2="300" y1="86" y2="86"/></g>
+                      <path class="ks-area" d="M0.0,71.9 C25.0,71.9 25.0,62.1 50.0,62.1 C75.0,62.1 75.0,67.0 100.0,67.0 C125.0,67.0 125.0,43.6 150.0,43.6 C175.0,43.6 175.0,47.3 200.0,47.3 C225.0,47.3 225.0,24.0 250.0,24.0 C275.0,24.0 275.0,12.9 300.0,12.9 L300,104 L0,104 Z" fill="url(#ksg)"/>
+                      <path class="ks-line2" d="M0.0,68.2 C25.0,68.2 25.0,61.3 50.0,61.3 C75.0,61.3 75.0,65.6 100.0,65.6 C125.0,65.6 125.0,44.1 150.0,44.1 C175.0,44.1 175.0,49.3 200.0,49.3 C225.0,49.3 225.0,25.2 250.0,25.2 C275.0,25.2 275.0,14.9 300.0,14.9" pathLength="100"/>
+                      <path class="ks-line" d="M0.0,71.9 C25.0,71.9 25.0,62.1 50.0,62.1 C75.0,62.1 75.0,67.0 100.0,67.0 C125.0,67.0 125.0,43.6 150.0,43.6 C175.0,43.6 175.0,47.3 200.0,47.3 C225.0,47.3 225.0,24.0 250.0,24.0 C275.0,24.0 275.0,12.9 300.0,12.9" pathLength="100"/>
+                      <circle class="ks-pt" cx="300.0" cy="12.9" r="3.6"/>
+                    </svg>
+                    <div class="ks-days" id="ks-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                  </div>
+                  <div class="ks-card ks-donut">
+                    <div class="ks-ct"><b>Device split</b></div>
+                    <div class="ks-dw">
+                      <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <circle class="t" cx="40" cy="40" r="30" pathLength="100"/>
+                        <circle class="s s1" cx="40" cy="40" r="30" pathLength="100" stroke-dasharray="58 42"/>
+                        <circle class="s s2" cx="40" cy="40" r="30" pathLength="100" stroke-dasharray="31 69" stroke-dashoffset="-58"/>
+                        <circle class="s s3" cx="40" cy="40" r="30" pathLength="100" stroke-dasharray="11 89" stroke-dashoffset="-89"/>
+                      </svg>
+                      <strong><span data-dev-top>58%</span><small data-dev-name>mobile</small></strong>
+                    </div>
+                    <ul class="ks-leg"><li><u class="d1"></u>Mobile<b data-dev="0">58%</b></li><li><u class="d2"></u>Desktop<b data-dev="1">31%</b></li><li><u class="d3"></u>Tablet<b data-dev="2">11%</b></li></ul>
+                  </div>
+                  <div class="ks-card ks-funnel">
+                    <div class="ks-ct"><b>Fieldwork funnel</b></div>
+                    <div class="ks-f" data-f="clicks" style="--w:100%"><span>Link clicks</span><i></i><b data-fv>1,284</b></div>
+                    <div class="ks-f" data-f="started" style="--w:73%"><span>Started</span><i></i><b data-fv>931</b></div>
+                    <div class="ks-f" data-f="done" style="--w:52%"><span>Completed</span><i></i><b data-fv>668</b></div>
+                    <div class="ks-f" data-f="approved" style="--w:49%"><span>QC approved</span><i></i><b data-fv>631</b></div>
+                  </div>
+                  <div class="ks-card ks-feed">
+                    <div class="ks-ct"><b>Live clicks</b><span class="ks-rt"><u></u>realtime</span></div>
+                    <ul id="ks-feed"><li class=""><i></i><b>Link opened</b><span>Mumbai · Mobile</span><em>now</em></li><li class=""><i></i><b>Survey started</b><span>Bengaluru · Mobile</span><em>12s</em></li><li class="c"><i></i><b>Completed</b><span>Delhi · Desktop</span><em>31s</em></li><li class=""><i></i><b>Link opened</b><span>Pune · Mobile</span><em>1m</em></li></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="ks-note">Preview shown with sample data.</p>
+          </div>
+          <a class="scroll-cue" href="#philosophy" aria-label="Scroll to explore"><span></span></a>
+        </div>
+      </section>
+
+      <section id="philosophy" class="cinema-band" aria-labelledby="cinema-heading">
+        <canvas id="clarity-canvas" class="cinema-canvas" data-canvas-mode="stream" aria-hidden="true"></canvas>
+        <div class="container cinema-content">
+          <div class="cinema-statement reveal">
+            <h2 id="cinema-heading">Most teams drown in data yet starve for conviction.</h2>
+          </div>
+          <div class="cinema-aside reveal" style="--delay: 120ms">
+            <p>
+              From Sanskrit प्रश्नः (the question), Praśnaḥ reverses traditional market research. We begin with the commercial decision, verify what existing intelligence proves, and build only the study required to act.
+            </p>
+            <div class="cinema-legend">
+              <span>Fragmented signals</span>
+              <span>Structured inquiry</span>
+              <span>Defensible action</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="marquee-band" class="marquee-band" aria-label="Methods and industries">
+        <div class="container">
+          <div class="marquee-bar">
+            <span class="marquee-caption">Applied methods and sectors across two decades</span>
+          </div>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <span class="marquee-chip marquee-chip-accent">Choice-Based Conjoint</span>
+            <span class="marquee-chip">Marketing Mix Modelling</span>
+            <span class="marquee-chip">Van Westendorp</span>
+            <span class="marquee-chip">Central Location Tests</span>
+            <span class="marquee-chip marquee-chip-accent">Praśnaḥ Kośa</span>
+            <span class="marquee-chip">Gabor-Granger</span>
+            <span class="marquee-chip">Shop-alongs</span>
+            <span class="marquee-chip">FMCG &amp; Retail</span>
+            <span class="marquee-chip">Banking &amp; Finance</span>
+            <span class="marquee-chip">Automotive &amp; QSR</span>
+            <span class="marquee-chip">India &amp; Middle East</span>
+            <span class="marquee-chip">APAC Multi-Market</span>
+            <span class="marquee-chip marquee-chip-accent">Choice-Based Conjoint</span>
+            <span class="marquee-chip">Marketing Mix Modelling</span>
+            <span class="marquee-chip">Van Westendorp</span>
+            <span class="marquee-chip">Central Location Tests</span>
+            <span class="marquee-chip marquee-chip-accent">Praśnaḥ Kośa</span>
+            <span class="marquee-chip">Gabor-Granger</span>
+            <span class="marquee-chip">Shop-alongs</span>
+            <span class="marquee-chip">FMCG &amp; Retail</span>
+            <span class="marquee-chip">Banking &amp; Finance</span>
+            <span class="marquee-chip">Automotive &amp; QSR</span>
+            <span class="marquee-chip">India &amp; Middle East</span>
+            <span class="marquee-chip">APAC Multi-Market</span>
+          </div>
+        </div>
+        <div class="marquee-viewport marquee-viewport-2" aria-hidden="true">
+          <div class="marquee-track marquee-track-rev">
+            <span class="marquee-chip">Concept Testing</span>
+            <span class="marquee-chip marquee-chip-accent">Ad Evaluation</span>
+            <span class="marquee-chip">Brand Lift</span>
+            <span class="marquee-chip">Segmentation</span>
+            <span class="marquee-chip marquee-chip-accent">Driver Analysis</span>
+            <span class="marquee-chip">Brand Health</span>
+            <span class="marquee-chip">In-aisle Intercepts</span>
+            <span class="marquee-chip">Retail Observation</span>
+            <span class="marquee-chip">Promos</span>
+            <span class="marquee-chip marquee-chip-accent">Volumetric Modelling</span>
+            <span class="marquee-chip">Measurement Sciences</span>
+            <span class="marquee-chip">Real Estate &amp; Media</span>
+            <span class="marquee-chip">Concept Testing</span>
+            <span class="marquee-chip marquee-chip-accent">Ad Evaluation</span>
+            <span class="marquee-chip">Brand Lift</span>
+            <span class="marquee-chip">Segmentation</span>
+            <span class="marquee-chip marquee-chip-accent">Driver Analysis</span>
+            <span class="marquee-chip">Brand Health</span>
+            <span class="marquee-chip">In-aisle Intercepts</span>
+            <span class="marquee-chip">Retail Observation</span>
+            <span class="marquee-chip">Promos</span>
+            <span class="marquee-chip marquee-chip-accent">Volumetric Modelling</span>
+            <span class="marquee-chip">Measurement Sciences</span>
+            <span class="marquee-chip">Real Estate &amp; Media</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="story-section" aria-labelledby="story-heading">
+        <div class="container">
+          <div class="section-center-head reveal">
+            <h2 id="story-heading">Four movements from uncertainty to action.</h2>
+            <p>
+              Scroll through how a live engagement narrows noise down to a decision leadership can defend.
+            </p>
+          </div>
+
+          <div class="story-grid">
+            <div class="story-sticky-col">
+              <div class="story-instrument">
+                <div class="story-visual">
+                  <img class="is-on" src="/images/art-contour.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="/images/art-heat.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="/images/art-bars.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="/images/clarity-plates.jpg" alt="" loading="lazy" decoding="async" />
+                  <svg
+                    class="diagram-compass"
+                    viewBox="0 0 280 280"
+                    role="img"
+                    aria-label="Diagram of Praśnaḥ calibration rings rotating across the four stages of inquiry"
+                  >
+                    <circle cx="140" cy="140" r="118" fill="none" stroke="var(--color-rule)" stroke-width="1" />
+                    <g class="orbit-ring-outer">
+                      <circle cx="140" cy="140" r="98" fill="none" stroke="var(--color-sage)" stroke-width="1.5" stroke-dasharray="10 8" />
+                      <circle cx="140" cy="42" r="5" fill="var(--color-accent)" />
+                    </g>
+                    <g class="orbit-ring-inner" id="compass-inner">
+                      <circle cx="140" cy="140" r="66" fill="none" stroke="var(--color-ink)" stroke-width="2" />
+                      <line x1="140" y1="64" x2="140" y2="92" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round" />
+                    </g>
+                    <circle cx="140" cy="140" r="30" fill="var(--color-paper)" stroke="var(--color-rule-strong)" stroke-width="1" />
+                    <text x="140" y="146" text-anchor="middle" fill="var(--color-ink)" font-size="22" font-weight="700" id="compass-num">01</text>
+                  </svg>
+                  <div class="story-ticks" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+                </div>
+
+                <div class="story-readout">
+                  <span class="story-stage-label" id="story-stage-label">Stage 01: Audit</span>
+                  <h3 id="story-stage-title">Strip what is already known</h3>
+                  <p id="story-stage-desc">Synthesise existing internal, digital, and market intelligence before commissioning primary fieldwork.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="story-steps-col">
+              <article
+                class="story-beat is-active reveal"
+                data-step="01"
+                data-angle="0"
+                data-label="Stage 01: Audit"
+                data-title="Strip what is already known"
+                data-desc="Synthesise existing internal, digital, and market intelligence before commissioning primary fieldwork."
+              >
+                <h3>Audit before spend</h3>
+                <p>Most briefs repeat questions whose answers already sit in sales exhaust, regulatory filings, or digital trails. Secondary synthesis settles what is knowable first.</p>
+              </article>
+
+              <article
+                class="story-beat reveal"
+                data-step="02"
+                data-angle="90"
+                data-label="Stage 02: Frame"
+                data-title="Isolate the real commercial gamble"
+                data-desc="Translate vague curiosity into the exact price, concept, or retail choice leadership has to make."
+              >
+                <h3>Frame the real decision</h3>
+                <p>Instead of writing a catch-all questionnaire, we pin down the single uncertainty carrying commercial risk: price elasticity, pack migration, or concept pull.</p>
+              </article>
+
+              <article
+                class="story-beat reveal"
+                data-step="03"
+                data-angle="180"
+                data-label="Stage 03: Engineer"
+                data-title="Deploy fit-for-purpose methodology"
+                data-desc="Pair the right statistical model or qualitative lens with verified fieldwork in Praśnaḥ Kośa."
+              >
+                <h3>Engineer the signal</h3>
+                <p>Whether the problem requires Choice-Based Conjoint, in-aisle intercepts, or econometric modelling, our Praśnaḥ Kośa engine enforces strict routing and sample QC.</p>
+              </article>
+
+              <article
+                class="story-beat reveal"
+                data-step="04"
+                data-angle="270"
+                data-label="Stage 04: Decide"
+                data-title="Deliver Small Data conviction"
+                data-desc="Replace bloated slide theatre with a crisp, defensible evidence argument ready for action."
+              >
+                <h3>Ship Small Data clarity</h3>
+                <p>If a chart does not change a decision, it stays out. Leadership leaves with calibrated trade-offs, clear volume expectations, and alignment to move.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contrast" class="contrast-section" aria-labelledby="contrast-heading">
+        <div class="container">
+          <div class="section-center-head reveal">
+            <h2 id="contrast-heading">Your business paid for insights. Did you get any?</h2>
+            <p>
+              Research breaks down when teams buy operational volume instead of resolving the real uncertainty.
+            </p>
+          </div>
+
+          <div class="contrast-grid">
+            <div class="breakdown-panel reveal">
+              <h3>Where decision-making breaks down</h3>
+              <ol class="breakdown-list">
+                <li class="breakdown-item">
+                  <h4>Data reliability</h4>
+                  <p>Weak sampling and incentive-driven participation distort inputs before analysis begins.</p>
+                </li>
+                <li class="breakdown-item">
+                  <h4>Missing ROI</h4>
+                  <p>Reports answer the stated question while leaving the underlying business choice unresolved.</p>
+                </li>
+                <li class="breakdown-item">
+                  <h4>Costs without transparency</h4>
+                  <p>Fees reward sample volume rather than analytical complexity or commercial value.</p>
+                </li>
+                <li class="breakdown-item">
+                  <h4>Speed without clarity</h4>
+                  <p>Short-term convenience methods get stretched across long-term strategic bets.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="choices-panel reveal" style="--delay: 120ms">
+              <h3>Three structural choices</h3>
+              <ul class="choices-list">
+                <li>
+                  <strong>No cost opacity</strong>
+                  <span>Pricing reflects analytical depth and decision value, never inflated markups or sample padding.</span>
+                </li>
+                <li>
+                  <strong>No bloated reports</strong>
+                  <span>If an output does not sharpen a choice, it stays out. No presentation theatre.</span>
+                </li>
+                <li>
+                  <strong>No methodological dogma</strong>
+                  <span>The business question decides the method, never the comfort zone of the researcher.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rhythm" class="rhythm-section" aria-labelledby="rhythm-heading">
+        <div class="container">
+          <div class="section-center-head reveal">
+            <h2 id="rhythm-heading">How an engagement allocates effort.</h2>
+            <p>
+              Select an engagement shape to see how work shifts across framing, synthesis, fieldwork, and modelling.
+            </p>
+          </div>
+
+          <div class="rhythm-box reveal">
+            <div class="rhythm-controls" role="group" aria-label="Engagement shapes">
+              <button type="button" class="rhythm-btn" data-rhythm="audit" aria-pressed="true">
+                01 Rapid Secondary Audit
+              </button>
+              <button type="button" class="rhythm-btn" data-rhythm="pricing" aria-pressed="false">
+                02 Pricing &amp; Pack Lab
+              </button>
+              <button type="button" class="rhythm-btn" data-rhythm="full" aria-pressed="false">
+                03 Multi-Market + Kośa
+              </button>
+              <button type="button" class="rhythm-btn" data-rhythm="embedded" aria-pressed="false">
+                04 Embedded Leadership
+              </button>
+            </div>
+
+            <div class="rhythm-bars">
+              <p class="rhythm-summary" id="rhythm-summary">
+                Extract every answerable insight from market, digital, and internal records before commissioning fieldwork.
+              </p>
+
+              <div class="phase-row">
+                <div class="phase-meta"><span>Question framing &amp; hypothesis design</span><span id="val-frame">30%</span></div>
+                <div class="phase-track"><div class="phase-fill" id="bar-frame" style="--fill: 0.30"></div></div>
+              </div>
+              <div class="phase-row">
+                <div class="phase-meta"><span>Secondary &amp; digital synthesis</span><span id="val-synth">55%</span></div>
+                <div class="phase-track"><div class="phase-fill" id="bar-synth" style="--fill: 0.55"></div></div>
+              </div>
+              <div class="phase-row">
+                <div class="phase-meta"><span>Primary fieldwork &amp; Kośa QC</span><span id="val-field">0%</span></div>
+                <div class="phase-track"><div class="phase-fill" id="bar-field" style="--fill: 0.02"></div></div>
+              </div>
+              <div class="phase-row">
+                <div class="phase-meta"><span>Decision architecture &amp; modelling</span><span id="val-model">15%</span></div>
+                <div class="phase-track"><div class="phase-fill" id="bar-model" style="--fill: 0.15"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" class="approach-section" aria-labelledby="approach-heading">
+        <div class="container">
+          <div class="section-center-head reveal">
+            <h2 id="approach-heading">Structure reveals what scale alone cannot.</h2>
+            <p>
+              Meaningful understanding comes from structuring the right evidence around the right question.
+            </p>
+          </div>
+
+          <ol class="approach-cards">
+            <li class="approach-card reveal">
+              <h3>Define the question</h3>
+              <p>Isolate the real decision problem and the commercial uncertainty surrounding it.</p>
+            </li>
+            <li class="approach-card reveal" style="--delay: 90ms">
+              <h3>Design the method</h3>
+              <p>Select qualitative, quantitative, or analytical tools for suitability over convenience.</p>
+            </li>
+            <li class="approach-card reveal" style="--delay: 180ms">
+              <h3>Structure the insight</h3>
+              <p>Distil evidence into clear, defensible findings that align teams and drive action.</p>
+            </li>
+          </ol>
+
+          <div class="quote-callout reveal">
+            <blockquote>“If the question matters, it’s worth getting it right.”</blockquote>
+            <cite>Praśnaḥ, The Small Data Store</cite>
+          </div>
+        </div>
+      </section>
+
+      <section id="platform" class="kosa-band" aria-labelledby="kosa-heading">
+        <div class="container kosa-grid">
+          <div class="kosa-copy reveal">
+            <h2 id="kosa-heading">Powered by Praśnaḥ Kośa.</h2>
+            <p>
+              Generic survey tools break under real research complexity. We built our own survey and field-operations platform inside The Small Data Store to guarantee data integrity.
+            </p>
+            <div class="kosa-pills" role="group" aria-label="Kośa platform stages">
+              <button type="button" class="kosa-btn" data-kosa="logic" aria-pressed="true">Question Logic</button>
+              <button type="button" class="kosa-btn" data-kosa="field" aria-pressed="false">Field &amp; QC</button>
+              <button type="button" class="kosa-btn" data-kosa="export" aria-pressed="false">Analysis Exports</button>
+            </div>
+          </div>
+
+          <div class="kosa-stage reveal" style="--delay: 120ms">
+            <p class="kosa-screen-title" id="kosa-title">Structured questionnaire &amp; routing engine</p>
+            <ul class="kosa-specs" id="kosa-specs">
+              <li><strong>Conditional loops</strong><span>Dynamic pass-aware piping and skip routing across nested sections.</span></li>
+              <li><strong>Complex grids</strong><span>Balanced matrix columns, exclusive options, and max-selection rules.</span></li>
+              <li><strong>Multi-language</strong><span>Unified multi-market authoring without brittle duplicated files.</span></li>
+              <li><strong>Builder parity</strong><span>Consistent respondent rendering across web and assisted interviews.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="bento-section" aria-labelledby="bento-heading">
+        <div class="container">
+          <div class="section-center-head reveal">
+            <h2 id="bento-heading">Research built around decisions.</h2>
+            <p>
+              Six core disciplines engineered to resolve consumer, pricing, retail, and growth uncertainty.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-hero-tile reveal">
+              <div class="bento-hero-copy">
+                <h3>From scattered signals to a single focal point.</h3>
+                <p>
+                  Every engagement combines context, rigorous fieldwork, and analytical modelling so leadership can commit with conviction.
+                </p>
+                <span class="bento-methods">Praśnaḥ + Praśnaḥ Kośa</span>
+              </div>
+              <figure class="bento-hero-media">
+                <img
+                  id="bento-plates-img"
+                  src="/images/clarity-plates.jpg"
+                  alt="Five frosted sage, deep slate, and crystal optical plates aligning toward a crimson focal core"
+                  width="1376"
+                  height="768"
+                />
+              </figure>
+            </article>
+
+            <article class="bento-card bento-span-6 reveal">
+              <div>
+                <h3>Consumer &amp; Category Understanding</h3>
+                <p>Map need states, equity shifts, and behavioural drivers to see what genuinely shapes choice.</p>
+              </div>
+              <span class="bento-methods">U&amp;A, Brand Health, Segmentation, Driver Analysis</span>
+            </article>
+
+            <article class="bento-card bento-span-6 bento-dark reveal" style="--delay: 90ms">
+              <div>
+                <h3>Pricing, Portfolio &amp; Value</h3>
+                <p>Optimise pack-price architecture and limit cannibalisation or down-trading where elasticity governs margin.</p>
+              </div>
+              <span class="bento-methods">CBC, Gabor-Granger, Van Westendorp, Portfolio Modelling</span>
+            </article>
+
+            <article class="bento-card bento-span-4 bento-accent reveal">
+              <div>
+                <h3>Marketing &amp; Innovation</h3>
+                <p>Evaluate concepts, campaigns, and launches before major capital spend.</p>
+              </div>
+              <span class="bento-methods">Concept Testing, CLT, Ad Evaluation, Brand Lift</span>
+            </article>
+
+            <article class="bento-card bento-span-4 reveal" style="--delay: 80ms">
+              <div>
+                <h3>Shopper &amp; Retail</h3>
+                <p>Observe purchase behaviour in-store and in-aisle at the commercial moment of truth.</p>
+              </div>
+              <span class="bento-methods">Intercepts, Shop-alongs, Retail Observation, Promos</span>
+            </article>
+
+            <article class="bento-card bento-span-4 bento-dark reveal" style="--delay: 160ms">
+              <div>
+                <h3>Advanced Analytics</h3>
+                <p>Forecast demand and decompose pricing, media, and distribution effects.</p>
+              </div>
+              <span class="bento-methods">MMM, Volumetric Modelling, Measurement Sciences</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="field" class="field-section" aria-labelledby="field-heading">
+        <div class="container field-grid">
+          <div class="field-sticky">
+            <p class="eyebrow-label">Praśnaḥ Kośa in the field</p>
+            <h2 id="field-heading">Fieldwork, in motion.</h2>
+            <p class="field-lede">Routing, quotas, recording and quality control run in one place, so what you see in the data is what respondents actually did.</p>
+            <dl class="field-stats">
+              <div><dt data-count="4">4</dt><dd>movements, uncertainty to action</dd></div>
+              <div><dt data-count="6">6</dt><dd>core research practices</dd></div>
+              <div><dt data-count="11">11</dt><dd>sectors served</dd></div>
+              <div><dt data-count="20" data-suffix="+">20+</dt><dd>years of applied research</dd></div>
+            </dl>
+            <a class="pill pill-primary" href="#brief">Brief us on a study</a>
+          </div>
+          <div class="field-gallery" aria-hidden="true">
+            <div class="field-col field-col-a" data-speed="-0.07">
+              <figure class="field-tile"><img src="/images/art-rings.gif" alt="" loading="eager" decoding="async" /><figcaption>Calibrate</figcaption></figure>
+              <figure class="field-tile tall"><img src="/images/practice-editorial.jpg" alt="" loading="eager" decoding="async" /><figcaption>Workshop</figcaption></figure>
+              <div class="field-tile live live-bars"><span class="live-tag">Illustrative · live read</span><div class="lb"><i style="--h:.55;--d:0s"></i><i style="--h:.85;--d:.4s"></i><i style="--h:.4;--d:.8s"></i><i style="--h:.7;--d:1.2s"></i><i style="--h:.95;--d:1.6s"></i></div></div>
+              <figure class="field-tile"><img src="/images/art-converge.jpg" alt="" loading="eager" decoding="async" /><figcaption>Converge</figcaption></figure>
+            </div>
+            <div class="field-col field-col-b" data-speed="0.09">
+              <figure class="field-tile tall"><img src="/images/hero-editorial.jpg" alt="" loading="eager" decoding="async" /><figcaption>Document</figcaption></figure>
+              <figure class="field-tile"><img src="/images/art-pulse.gif" alt="" loading="eager" decoding="async" /><figcaption>Field pulse</figcaption></figure>
+              <div class="field-tile live live-ring"><span class="live-tag">Illustrative · quota fill</span><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--color-rule-on-dark)" stroke-width="10"/><circle class="lr" cx="60" cy="60" r="48" fill="none" stroke="var(--color-accent)" stroke-width="10" stroke-linecap="round" pathLength="100"/></svg></div>
+              <figure class="field-tile"><img src="/images/art-heat.jpg" alt="" loading="eager" decoding="async" /><figcaption>Pattern</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beyond" class="beyond-section" aria-labelledby="beyond-heading">
+        <div class="container">
+          <div class="section-center-head reveal">
+            <h2 id="beyond-heading">Beyond research, towards decision systems.</h2>
+            <p>
+              Strategic support across secondary synthesis, research governance, and embedded insight leadership.
+            </p>
+          </div>
+
+          <div class="beyond-grid">
+            <article class="beyond-card reveal">
+              <h3>Embedded Decision Leadership</h3>
+              <p>Better decisions require more than standalone studies.</p>
+              <ul class="beyond-points">
+                <li>Translate commercial uncertainty into focused analytical priorities.</li>
+                <li>Integrate consumer, market, and organisational signals into strategy.</li>
+                <li>Strengthen internal measurement frameworks and evidence governance.</li>
+              </ul>
+            </article>
+
+            <article class="beyond-card reveal" style="--delay: 100ms">
+              <h3>Secondary Research &amp; Intelligence</h3>
+              <p>Identify what is already knowable before commissioning primary fieldwork.</p>
+              <ul class="beyond-points">
+                <li>Synthesise market, digital, social, and regulatory sources systematically.</li>
+                <li>Sharpen hypotheses and eliminate unnecessary exploratory spend.</li>
+                <li>Pinpoint exactly where deeper primary research is genuinely required.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="reach-card reveal">
+            <div class="reach-lead">
+              <h3>Two decades across markets and categories.</h3>
+              <p>
+                Applied research and decision systems spanning India, the Middle East, APAC, and international multi-market environments.
+              </p>
+            </div>
+            <div class="reach-details">
+              <div>
+                <h4>Categories &amp; sectors served</h4>
+                <ul class="sector-tags">
+                  <li>FMCG</li>
+                  <li>Banking &amp; Financial Services</li>
+                  <li>Retail &amp; E-commerce</li>
+                  <li>Automotive &amp; QSR</li>
+                  <li>Media</li>
+                  <li>Real Estate</li>
+                  <li>Technology</li>
+                  <li>Tobacco</li>
+                  <li>Government &amp; Institutions</li>
+                  <li>Industrials</li>
+                  <li>Agencies &amp; Consultancies</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lens" class="lens-section" aria-labelledby="lens-heading">
+        <div class="container">
+          <div class="section-center-head reveal">
+            <h2 id="lens-heading">See how a question resolves.</h2>
+            <p>
+              Select a commercial dilemma to preview the method and decision output.
+            </p>
+          </div>
+
+          <div class="capsule-wrap reveal">
+            <div class="capsule-bar" role="tablist" aria-label="Decision scenarios">
+              <button type="button" class="capsule-tab" role="tab" id="c-tab-1" aria-selected="true" aria-controls="c-panel-1">
+                Pricing &amp; Pack
+              </button>
+              <button type="button" class="capsule-tab" role="tab" id="c-tab-2" aria-selected="false" aria-controls="c-panel-2">
+                Launch Readiness
+              </button>
+              <button type="button" class="capsule-tab" role="tab" id="c-tab-3" aria-selected="false" aria-controls="c-panel-3">
+                Retail Conversion
+              </button>
+              <button type="button" class="capsule-tab" role="tab" id="c-tab-4" aria-selected="false" aria-controls="c-panel-4">
+                Secondary First
+              </button>
+            </div>
+          </div>
+
+          <div class="lens-stage reveal">
+            <article class="lens-panel-grid" role="tabpanel" id="c-panel-1" aria-labelledby="c-tab-1">
+              <div class="lens-question-col">
+                <h3>Should we raise prices or resize our pack?</h3>
+                <span class="bento-methods">Pricing, Portfolio &amp; Value</span>
+                <button type="button" class="pill pill-ghost" data-brief-focus="Pricing, Portfolio & Value">
+                  Brief this question
+                </button>
+              </div>
+              <div class="lens-outcome-col">
+                <div class="lens-meta-block">
+                  <h4>What is at stake</h4>
+                  <p>Protecting margin without triggering down-trading or cannibalisation across SKUs.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Research instrument</h4>
+                  <p>Choice-Based Conjoint, Gabor-Granger, and Van Westendorp sensitivity modelling.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Decision you make</h4>
+                  <p>Calibrated pack-price ladder ranked by channel volume impact.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lens-panel-grid" role="tabpanel" id="c-panel-2" aria-labelledby="c-tab-2" hidden>
+              <div class="lens-question-col">
+                <h3>Is this new concept ready for national scale?</h3>
+                <span class="bento-methods">Marketing Effectiveness &amp; Innovation</span>
+                <button type="button" class="pill pill-ghost" data-brief-focus="Marketing Effectiveness & Innovation">
+                  Brief this question
+                </button>
+              </div>
+              <div class="lens-outcome-col">
+                <div class="lens-meta-block">
+                  <h4>What is at stake</h4>
+                  <p>Deploying launch capital before real proposition pull is verified.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Research instrument</h4>
+                  <p>Concept screening, Central Location Tests, ad evaluation, and brand lift.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Decision you make</h4>
+                  <p>Unambiguous go, refine, or hold verdict grounded in buyer behaviour.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lens-panel-grid" role="tabpanel" id="c-panel-3" aria-labelledby="c-tab-3" hidden>
+              <div class="lens-question-col">
+                <h3>Why is awareness stalling at the shelf?</h3>
+                <span class="bento-methods">Shopper &amp; Retail Intelligence</span>
+                <button type="button" class="pill pill-ghost" data-brief-focus="Shopper & Retail Intelligence">
+                  Brief this question
+                </button>
+              </div>
+              <div class="lens-outcome-col">
+                <div class="lens-meta-block">
+                  <h4>What is at stake</h4>
+                  <p>Media generating recall that fails to convert in the final three feet.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Research instrument</h4>
+                  <p>In-aisle observation, intercepts, shop-alongs, and promotion audits.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Decision you make</h4>
+                  <p>Practical shelf visibility, assortment, and trade promo fixes.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lens-panel-grid" role="tabpanel" id="c-panel-4" aria-labelledby="c-tab-4" hidden>
+              <div class="lens-question-col">
+                <h3>What do existing signals already answer?</h3>
+                <span class="bento-methods">Secondary Research &amp; Strategy</span>
+                <button type="button" class="pill pill-ghost" data-brief-focus="Secondary Research & Strategy">
+                  Brief this question
+                </button>
+              </div>
+              <div class="lens-outcome-col">
+                <div class="lens-meta-block">
+                  <h4>What is at stake</h4>
+                  <p>Paying for fieldwork to rediscover insights already buried in accessible data.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Research instrument</h4>
+                  <p>Structured synthesis across market, digital, regulatory, and internal data.</p>
+                </div>
+                <div class="lens-meta-block">
+                  <h4>Decision you make</h4>
+                  <p>Immediate strategic clarity and a lean primary scope.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="brief" class="brief-section" aria-labelledby="brief-heading">
+        <div class="container">
+          <div class="brief-sheet reveal">
+            <div class="brief-copy">
+              <h2 id="brief-heading">Tell us about your brief.</h2>
+              <p>
+                Most engagements start with a single question. Tell us the decision and context, and our team will respond directly.
+              </p>
+              <p class="brief-email-direct">
+                Or write directly to
+                <a href="mailto:info@thesmalldatastore.com?subject=Prasnah%20Brief">info@thesmalldatastore.com</a>
+              </p>
+            </div>
+
+            <form
+              id="brief-form"
+              class="brief-form"
+              action="/api/brief"
+              method="post"
+              data-endpoint="/api/brief"
+              novalidate
+            >
+              <div class="field">
+                <label for="brief-name">First Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="brief-name" name="firstName" type="text" autocomplete="given-name" maxlength="100" required />
+              </div>
+
+              <div class="field">
+                <label for="brief-last">Last Name</label>
+                <input id="brief-last" name="lastName" type="text" autocomplete="family-name" maxlength="100" />
+              </div>
+
+              <div class="field">
+                <label for="brief-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="brief-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="180" required />
+              </div>
+
+              <div class="field">
+                <label for="brief-phone">Phone</label>
+                <input id="brief-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" />
+              </div>
+
+              <div class="field field-full">
+                <label for="brief-company">Where do you work? <span class="req" aria-hidden="true">*</span></label>
+                <input id="brief-company" name="company" type="text" autocomplete="organization" maxlength="160" placeholder="Company Name" required />
+              </div>
+
+              <div class="field field-full">
+                <label for="brief-reason">Reason for reaching out <span class="req" aria-hidden="true">*</span></label>
+                <select id="brief-reason" name="reason" required>
+                  <option value="" disabled selected>Select...</option>
+                  <option>I&#39;m a retailer who wants tarakki, bina samjhauto wali</option>
+                  <option>I&#39;m a marketing professional looking for market research services</option>
+                  <option>I&#39;m interested to work with you to help bring about the age of insights</option>
+                  <option>I&#39;m an intrigued investor and want to know how I can help</option>
+                  <option>Other reason</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="brief-vertical">Which vertical is the most relevant? <span class="req" aria-hidden="true">*</span></label>
+                <select id="brief-vertical" name="vertical" required>
+                  <option value="" disabled selected>Select...</option>
+                  <option>Prasnah (Market Research)</option>
+                  <option>Samay (ERP for small businesses)</option>
+                  <option>Other Products</option>
+                  <option>Other reason</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="brief-message">What are you trying to decide?</label>
+                <textarea
+                  id="brief-message"
+                  name="message"
+                  maxlength="400"
+                  placeholder="Describe the decision problem you&#39;re working on. The more specific, the better."
+                ></textarea>
+              </div>
+
+              <div class="sr-only" aria-hidden="true">
+                <label for="brief-website">Leave blank</label>
+                <input id="brief-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-foot">
+                <button class="pill pill-primary" type="submit" id="brief-submit">
+                  Send enquiry
+                </button>
+              </div>
+
+              <div class="form-status" id="brief-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <img
+            class="footer-logo"
+            src="/images/tsds-logo.png"
+            alt="The Small Data Store"
+            width="1419"
+            height="585"
+          />
+
+          <ul class="footer-nav">
+            <li><a href="/v2.html">Switch to Cobalt Edition</a></li>
+            <li><a href="https://www.thesmalldatastore.com" target="_blank" rel="noopener noreferrer">Home</a></li>
+            <li><a href="https://www.thesmalldatastore.com/about" target="_blank" rel="noopener noreferrer">About</a></li>
+            <li><a href="https://www.thesmalldatastore.com/products" target="_blank" rel="noopener noreferrer">Products</a></li>
+            <li><a href="https://www.thesmalldatastore.com/contact" target="_blank" rel="noopener noreferrer">Contact</a></li>
+            <li><a href="https://www.linkedin.com/company/the-small-data-store/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:info@thesmalldatastore.com">info@thesmalldatastore.com</a></li>
+          </ul>
+
+          <div class="footer-legal">
+            <span>© 2026 Small Data Store Private Limited</span>
+            <span>Praśnaḥ, Strategic Market Intelligence</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1629 @@
+/* Hallmark · theme: custom · shared kinetic Apple-inspired editorial layout for Edition I & Edition II */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-lg));
+  scrollbar-color: var(--color-sage-deep) var(--color-paper);
+}
+
+body {
+  overflow-x: clip;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.56;
+  color: var(--color-ink-body);
+  background-color: var(--color-paper);
+  caret-color: var(--color-accent);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-selection-bg);
+  color: var(--color-selection-ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+h1 {
+  font-size: var(--text-display);
+  max-width: 15ch;
+}
+
+h2 {
+  font-size: var(--text-section);
+  max-width: 22ch;
+}
+
+h3 {
+  font-size: var(--text-title);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-wrap: pretty;
+  max-width: 62ch;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-sticky-nav);
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.skip-link:focus-visible {
+  top: var(--space-md);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Staggered scroll reveal (visible with JS off) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-reveal) var(--ease-apple) var(--delay, 0ms), transform var(--dur-reveal) var(--ease-apple) var(--delay, 0ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky Header + Scroll Progress Hairline */
+.glass-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  height: var(--nav-height);
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  height: 30px;
+  width: auto;
+  mix-blend-mode: multiply;
+  clip-path: inset(12% 0 0 0);
+}
+
+.edition-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs);
+  background-color: var(--color-paper-2);
+  border-radius: var(--radius-pill);
+}
+
+.edition-link {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple);
+}
+
+.edition-link:hover {
+  color: var(--color-ink);
+}
+
+.edition-link[aria-current="page"] {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-pill);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  list-style: none;
+}
+
+.nav-item-link {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-ink-body);
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-apple);
+}
+
+.nav-item-link:hover {
+  color: var(--color-ink);
+}
+
+/* Pill Controls */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple), transform var(--dur-micro) var(--ease-apple);
+}
+
+.pill:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pill-primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.pill-primary:hover:not(:disabled) {
+  background-color: var(--color-accent-deep);
+}
+
+.pill-ghost {
+  background-color: var(--color-surface);
+  border-color: var(--color-rule-strong);
+  color: var(--color-ink);
+}
+
+.pill-ghost:hover:not(:disabled) {
+  border-color: var(--color-ink);
+}
+
+.pill-nav {
+  min-height: 34px;
+  padding: 0 var(--space-md);
+  font-size: var(--text-xs);
+  background-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+}
+
+.pill-nav:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Chapter 1 — Centered Apple Keynote Hero */
+.hero {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  text-align: center;
+  background-color: var(--color-paper);
+}
+
+.hero-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hero-sub {
+  font-size: var(--text-lead);
+  color: var(--color-ink-body);
+  max-width: 44ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xs);
+}
+
+.hero-stage {
+  margin: var(--space-sm) auto 0;
+  max-width: 780px;
+  perspective: 1100px;
+}
+
+.hero-stage img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: var(--media-filter);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, var(--color-ink) 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, var(--color-ink) 58%, transparent 98%);
+  transform-origin: center center;
+  transition: transform var(--dur-micro) var(--ease-apple);
+}
+
+/* Chapter 2 — Live Signal-to-Clarity Canvas Band */
+.cinema-band {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-ink-deep);
+  color: var(--color-ink-on-dark);
+  padding-block: var(--space-3xl);
+}
+
+.cinema-band h2 {
+  color: var(--color-ink-on-dark);
+  font-size: var(--text-display-s);
+  max-width: 18ch;
+}
+
+.cinema-band :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.cinema-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.cinema-content {
+  position: relative;
+  z-index: var(--z-raised);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: end;
+}
+
+.cinema-statement {
+  grid-column: 1 / span 7;
+}
+
+.cinema-aside {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.cinema-aside p {
+  font-size: var(--text-lead);
+  color: var(--color-ink-on-dark-muted);
+}
+
+.cinema-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-rule-on-dark);
+  font-size: var(--text-xs);
+  color: var(--color-sage);
+}
+
+/* Chapter 3 — Kinetic Marquee Ribbon (pauses on hover, focus, or button) */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-band {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-rule);
+  padding-block: var(--space-lg);
+  overflow-x: clip;
+}
+
+.marquee-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.marquee-caption {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.marquee-toggle {
+  min-height: 32px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule-strong);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple);
+}
+
+.marquee-toggle:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.marquee-viewport {
+  overflow-x: clip;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: var(--space-sm);
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-band:hover .marquee-track,
+.marquee-band:focus-within .marquee-track,
+.marquee-band[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-chip {
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.marquee-chip-accent {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+}
+
+/* Chapter 4 — Sticky Scroll Choreography Story */
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.story-section {
+  background-color: var(--color-paper);
+  padding-block: var(--space-3xl);
+}
+
+.section-center-head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.section-center-head p {
+  font-size: var(--text-lead);
+  color: var(--color-ink-body);
+  max-width: 50ch;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.story-sticky-col {
+  grid-column: 1 / span 5;
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-xl));
+}
+
+.story-instrument {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-ambient);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.diagram-compass {
+  width: 100%;
+  max-width: 280px;
+  margin-inline: auto;
+}
+
+.orbit-ring-outer {
+  transform-origin: 140px 140px;
+  animation: slow-orbit 28s linear infinite;
+}
+
+.orbit-ring-inner {
+  transform-origin: 140px 140px;
+  transition: transform var(--dur-short) var(--ease-apple);
+}
+
+.story-readout {
+  border-top: 1px solid var(--color-rule);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.story-stage-label {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.story-steps-col {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  counter-reset: story;
+}
+
+.story-beat {
+  counter-increment: story;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-rule);
+  transition: border-color var(--dur-short) var(--ease-apple), transform var(--dur-short) var(--ease-apple), box-shadow var(--dur-short) var(--ease-apple);
+}
+
+.story-beat::before {
+  content: counter(story, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.story-beat.is-active {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-ambient);
+  transform: translateX(4px);
+}
+
+.story-beat h3 {
+  margin-bottom: var(--space-sm);
+}
+
+/* Chapter 5 — Why Research Stalls & Three Structural Choices */
+.contrast-section {
+  background-color: var(--color-surface);
+  padding-block: var(--space-3xl);
+}
+
+.contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: stretch;
+}
+
+.breakdown-panel {
+  grid-column: 1 / span 7;
+  background-color: var(--color-paper);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.breakdown-list {
+  list-style: none;
+  counter-reset: breakdown;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.breakdown-item {
+  counter-increment: breakdown;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.breakdown-item::before {
+  content: counter(breakdown, decimal-leading-zero);
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.breakdown-item h4 {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.breakdown-item p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-body);
+}
+
+.choices-panel {
+  grid-column: 8 / span 5;
+  background-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.choices-panel h3 {
+  color: var(--color-ink-on-dark);
+}
+
+.choices-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.choices-list li {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-rule-on-dark);
+}
+
+.choices-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink-on-dark);
+  margin-bottom: var(--space-2xs);
+}
+
+.choices-list span {
+  font-size: var(--text-sm);
+  color: var(--color-ink-on-dark-muted);
+}
+
+/* Chapter 6 — Interactive Engagement Rhythm Architect */
+.rhythm-section {
+  background-color: var(--color-paper);
+  padding-block: var(--space-3xl);
+}
+
+.rhythm-box {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-ambient);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: center;
+}
+
+.rhythm-controls {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rhythm-btn {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-rule);
+  border-left: 3px solid transparent;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple);
+}
+
+.rhythm-btn:hover {
+  border-color: var(--color-ink);
+}
+
+.rhythm-btn[aria-pressed="true"] {
+  background-color: var(--color-surface);
+  border-color: var(--color-ink);
+  border-left-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.rhythm-bars {
+  grid-column: 6 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.rhythm-summary {
+  font-size: var(--text-lead);
+  color: var(--color-ink);
+  margin-bottom: var(--space-xs);
+}
+
+.phase-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.phase-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-body);
+}
+
+.phase-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper-2);
+  overflow: hidden;
+}
+
+.phase-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--fill, 0.5));
+  transition: transform var(--dur-reveal) var(--ease-apple);
+}
+
+/* Chapter 7 — Three-Step Approach & Pull Quote */
+.approach-section {
+  background-color: var(--color-surface);
+  padding-block: var(--space-3xl);
+}
+
+.approach-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  list-style: none;
+  counter-reset: step;
+}
+
+.approach-card {
+  counter-increment: step;
+  background-color: var(--color-paper);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.approach-card::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.approach-card p {
+  color: var(--color-ink-body);
+}
+
+.quote-callout {
+  margin-top: var(--space-2xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.quote-callout blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  max-width: 30ch;
+}
+
+.quote-callout cite {
+  font-style: normal;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+/* Chapter 8 — Praśnaḥ Kośa Interactive Engine Preview */
+.kosa-band {
+  background-color: var(--color-ink-deep);
+  color: var(--color-ink-on-dark);
+  padding-block: var(--space-3xl);
+}
+
+.kosa-band h2,
+.kosa-band h3 {
+  color: var(--color-ink-on-dark);
+}
+
+.kosa-band :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.kosa-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: center;
+}
+
+.kosa-copy {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.kosa-copy p {
+  color: var(--color-ink-on-dark-muted);
+}
+
+.kosa-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.kosa-btn {
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule-on-dark);
+  background: transparent;
+  color: var(--color-ink-on-dark-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple);
+}
+
+.kosa-btn[aria-pressed="true"] {
+  background-color: transparent;
+  border-color: var(--color-tech-yellow);
+  color: var(--color-tech-yellow);
+}
+
+.kosa-stage {
+  grid-column: 6 / span 7;
+  background-color: var(--color-ink-card);
+  border: 1px solid var(--color-rule-on-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.kosa-screen-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 600;
+  color: var(--color-ink-on-dark);
+}
+
+.kosa-specs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.kosa-specs li {
+  padding: var(--space-md);
+  background-color: var(--color-ink-deep);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-rule-on-dark);
+}
+
+.kosa-specs strong {
+  display: block;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-tech-yellow);
+  margin-bottom: var(--space-2xs);
+}
+
+.kosa-specs span {
+  font-size: var(--text-sm);
+  color: var(--color-ink-on-dark-muted);
+}
+
+/* Chapter 9 — All 6 Core Capabilities Bento */
+.bento-section {
+  background-color: var(--color-surface);
+  padding-block: var(--space-3xl);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+}
+
+.bento-card {
+  background-color: var(--color-paper);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  transition: transform var(--dur-short) var(--ease-apple), box-shadow var(--dur-short) var(--ease-apple);
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-ambient);
+}
+
+.bento-hero-tile {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: center;
+  background-color: var(--color-paper);
+  padding: var(--space-xl);
+}
+
+.bento-hero-copy {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.bento-hero-media {
+  grid-column: 6 / span 7;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.bento-hero-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: var(--media-filter);
+  mix-blend-mode: multiply;
+  transition: transform var(--dur-short) var(--ease-apple);
+}
+
+.bento-span-6 {
+  grid-column: span 6;
+}
+
+.bento-span-4 {
+  grid-column: span 4;
+}
+
+.bento-dark {
+  background-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+}
+
+.bento-dark h3 {
+  color: var(--color-ink-on-dark);
+}
+
+.bento-dark p {
+  color: var(--color-ink-on-dark-muted);
+}
+
+.bento-accent {
+  background-color: var(--color-paper-2);
+}
+
+.bento-methods {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.bento-dark .bento-methods {
+  color: var(--color-tech-yellow);
+}
+
+/* Chapter 10 — Beyond Research & Operational Reach */
+.beyond-section {
+  background-color: var(--color-paper);
+  padding-block: var(--space-3xl);
+}
+
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-columns);
+}
+
+.beyond-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.beyond-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-rule);
+}
+
+.beyond-points li {
+  font-size: var(--text-sm);
+  color: var(--color-ink-body);
+}
+
+.reach-card {
+  margin-top: var(--gap-columns);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.reach-lead {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.reach-details {
+  grid-column: 6 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.reach-details h4 {
+  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2xs);
+}
+
+.sector-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  list-style: none;
+}
+
+.sector-tags li {
+  padding: var(--space-2xs) var(--space-sm);
+  background-color: var(--color-paper);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+}
+
+/* Chapter 11 — Interactive Question Lens Capsule */
+.lens-section {
+  background-color: var(--color-surface);
+  padding-block: var(--space-3xl);
+}
+
+.capsule-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.capsule-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+  background-color: var(--color-paper-2);
+  border-radius: var(--radius-pill);
+  margin: 0 auto var(--space-xl);
+}
+
+.capsule-tab {
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple), box-shadow var(--dur-micro) var(--ease-apple);
+}
+
+.capsule-tab:hover {
+  color: var(--color-ink);
+}
+
+.capsule-tab[aria-selected="true"] {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-pill);
+}
+
+.lens-stage {
+  max-width: 960px;
+  margin-inline: auto;
+  background-color: var(--color-paper);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+}
+
+.lens-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.lens-question-col {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.lens-outcome-col {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-left: var(--space-lg);
+  border-left: 1px solid var(--color-rule);
+}
+
+.lens-meta-block h4 {
+  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-2xs);
+}
+
+.lens-meta-block p {
+  color: var(--color-ink);
+}
+
+/* Chapter 12 — Brief Studio */
+.brief-section {
+  background-color: var(--color-paper);
+  padding-block: var(--space-3xl);
+}
+
+.brief-sheet {
+  max-width: 980px;
+  margin-inline: auto;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-ambient);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.brief-copy {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.brief-copy p {
+  color: var(--color-ink-body);
+}
+
+.brief-email-direct {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.brief-email-direct a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.24em;
+}
+
+.brief-email-direct a:hover {
+  color: var(--color-accent);
+}
+
+.brief-form {
+  grid-column: 6 / span 7;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.topic-pills {
+  grid-column: 1 / -1;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.topic-pills legend {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.topic-chip {
+  position: relative;
+}
+
+.topic-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.topic-chip label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple);
+}
+
+.topic-chip label:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.topic-chip input:checked + label {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-ink-on-dark);
+}
+
+.topic-chip input:focus-visible + label {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-md);
+}
+
+.field input {
+  min-height: var(--control-height);
+}
+
+.field textarea {
+  min-height: 112px;
+  padding: var(--space-sm) var(--space-md);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.field input:disabled,
+.field textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.form-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-2xs);
+}
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.form-status {
+  grid-column: 1 / -1;
+  min-height: 1.5rem;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+}
+
+.form-status[data-state="success"] {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-forward-green-tint);
+  color: var(--color-ink);
+}
+
+.form-status[data-state="error"] {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-accent-tint);
+  color: var(--color-ink);
+}
+
+/* Colophon Footer */
+.site-footer {
+  background-color: var(--color-paper);
+  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.footer-logo {
+  height: 36px;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  list-style: none;
+}
+
+.footer-nav a {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-apple);
+}
+
+.footer-nav a:hover {
+  color: var(--color-ink);
+}
+
+.footer-legal {
+  width: 100%;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+/* Responsive */
+@media (max-width: 60rem) {
+  .nav-menu > li:not(:last-child) {
+    display: none;
+  }
+
+  .nav-menu {
+    gap: 0;
+  }
+
+  .cinema-content,
+  .story-grid,
+  .contrast-grid,
+  .rhythm-box,
+  .approach-cards,
+  .kosa-grid,
+  .bento-grid,
+  .bento-hero-tile,
+  .beyond-grid,
+  .reach-card,
+  .lens-panel-grid,
+  .brief-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-sticky-col {
+    position: static;
+  }
+
+  .cinema-statement,
+  .cinema-aside,
+  .story-sticky-col,
+  .story-steps-col,
+  .breakdown-panel,
+  .choices-panel,
+  .rhythm-controls,
+  .rhythm-bars,
+  .kosa-copy,
+  .kosa-stage,
+  .bento-hero-copy,
+  .bento-hero-media,
+  .bento-span-6,
+  .bento-span-4,
+  .reach-lead,
+  .reach-details,
+  .lens-question-col,
+  .lens-outcome-col,
+  .brief-copy,
+  .brief-form {
+    grid-column: 1 / -1;
+  }
+
+  .cinema-aside,
+  .lens-outcome-col {
+    margin-top: var(--space-lg);
+  }
+
+  .lens-outcome-col {
+    padding-left: 0;
+    padding-top: var(--space-lg);
+    border-left: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+}
+
+@media (max-width: 40rem) {
+  .brand-wordmark {
+    height: 24px;
+  }
+
+  .edition-switch {
+    display: none;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .breakdown-list,
+  .kosa-specs,
+  .brief-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-instrument,
+  .story-beat,
+  .rhythm-box,
+  .kosa-stage,
+  .bento-card,
+  .bento-hero-tile,
+  .breakdown-panel,
+  .choices-panel,
+  .approach-card,
+  .beyond-card,
+  .reach-card,
+  .lens-stage,
+  .brief-sheet {
+    padding: var(--space-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track,
+  .orbit-ring-outer {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

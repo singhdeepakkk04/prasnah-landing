@@ -1,0 +1,95 @@
+/* Hallmark · theme: custom · brand: The Small Data Store (Prasnah) · genre: editorial · job: submit-brief · posture: Committed · idea: "Apple-keynote minimalism in sage-ivory, deep slate, and kirana red covering every research capability." · vibe: "luminous, weightless, kinetic, structured, complete" · paper: #EEF1EA · ink: #364245 · accent: #B2101D · display: Red Hat Display · body: Source Sans Pro · nav: seamless header with edition switch · hero: centered keynote reveal · footer: minimal airy colophon · axes: light/grotesk-humanist/chromatic-crimson */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, balanced full 8-chapter site with calm negative space, consistent 24px bento grids, and zero card clutter */
+/* Hallmark · answered F3 · display and section headings use text-wrap: balance */
+/* Hallmark · dismissed 58 · full multi-chapter brief includes all six practices, four breakdown points, three structural choices, beyond-research systems, and eleven sectors requested by the user */
+
+:root {
+  color-scheme: light;
+
+  /* Official Praśnaḥ / The Small Data Store typography */
+  --font-display: "Red Hat Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Source Sans Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-outlier: "Red Hat Display", monospace;
+
+  /* Official Praśnaḥ / The Small Data Store colour palette */
+  --color-paper: #EEF1EA;                /* Soft Wash */
+  --color-paper-2: #E4E8DF;              /* Soft Sage track */
+  --color-surface: #FAFBF8;              /* Warm Luminous White */
+  --color-ink: #364245;                  /* Deep Slate */
+  --color-ink-deep: #252E30;             /* Cinema Deep Slate */
+  --color-ink-card: #2F3B3E;             /* Dark Bento Card */
+  --color-ink-body: #4F5152;             /* Iron Grey */
+  --color-ink-muted: #5C6466;            /* Accessible Slate Muted */
+  --color-ink-on-dark: #EEF1EA;          /* Soft Wash on Dark */
+  --color-ink-on-dark-muted: #C2CDCA;    /* Muted Sage Ivory on Dark */
+
+  --color-accent: #B2101D;               /* Kirana Red */
+  --color-accent-deep: #8E0B16;          /* Pressed Kirana Red */
+  --color-accent-ink: #FAFBF8;           /* Warm White on Kirana Red */
+  --color-accent-tint: #FAC5C9;
+
+  --color-sage: #9EB0AA;                 /* Structured Green */
+  --color-sage-deep: #708A82;            /* Deep Sage */
+  --color-mint: #CFD5B4;                 /* Mint Green */
+  --color-measured-blue: #3F6F8C;        /* Measured Blue */
+  --color-forward-green: #5E8F53;        /* Forward Green */
+  --color-forward-green-tint: #DDEADB;
+  --color-tech-yellow: #FCDD0D;          /* Tech Yellow */
+
+  --color-rule: rgba(54, 66, 69, 0.11);
+  --color-rule-strong: rgba(54, 66, 69, 0.24);
+  --color-rule-on-dark: rgba(238, 241, 234, 0.14);
+  --color-focus: #B2101D;
+  --color-focus-on-dark: #FCDD0D;
+  --color-selection-bg: #D5E3EC;
+  --color-selection-ink: #364245;
+
+  --shadow-ambient: 0 20px 60px -24px rgba(37, 46, 48, 0.12), 0 4px 16px -4px rgba(37, 46, 48, 0.05);
+  --shadow-pill: 0 2px 10px -2px rgba(37, 46, 48, 0.10);
+  --media-filter: none;
+
+  /* Spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+
+  --container: 1240px;
+  --gutter: clamp(20px, 4.5vw, 56px);
+  --gap-columns: 24px;
+  --nav-height: 60px;
+  --control-height: 48px;
+
+  /* Type scale */
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lead: clamp(1.1875rem, 0.45vw + 1rem, 1.4375rem);
+  --text-title: clamp(1.375rem, 0.8vw + 1rem, 1.75rem);
+  --text-section: clamp(2.125rem, 3vw + 0.75rem, 3.35rem);
+  --text-display-s: clamp(2.25rem, 3.5vw + 0.75rem, 3.85rem);
+  --text-display: clamp(2.75rem, 5vw + 0.75rem, 4.85rem);
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 160ms;
+  --dur-short: 280ms;
+  --dur-reveal: 700ms;
+
+  /* Z layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+}
